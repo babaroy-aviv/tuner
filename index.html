@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#5e3a20">
+<title>כוונן · שוטי הנבואה</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%235e3a20'/%3E%3Cpath d='M12 50A22 22 0 0 1 52 50' fill='none' stroke='%23c9a24a' stroke-width='6'/%3E%3Cpath d='M32 50L38 22' stroke='%23f1e6d4' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@500;700;900&family=Heebo:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: חם ומדויק, כמו כוונן פליז שמונח על מדף עץ.
+IDEA: חפץ מהארון של שוטי הנבואה: לוח עץ עם שעון מחוג מפליז.
+PICTURE: המחוג הגדול הוא הלב של הדף, והתו הנוכחי מתחתיו באותיות גדולות.
+COLOUR and TYPE: עץ אגוז כהה, שמנת ופליז. Frank Ruhl Libre לכותרות, Heebo לטקסט.
+LAYOUT: כותרת קצרה, ואחריה לוח אחד: כלי, מחוג, קריאה, מיקרופון ומיתרים.
+*/
+:root{color-scheme:light dark;
+--bg:light-dark(#efe4d2,#1c120c);
+--ink:light-dark(#2b1a10,#f1e6d4);
+--mute:light-dark(#7a5f49,#b59d84);
+--wood:light-dark(#8a5a36,#5a3820);
+--woodL:light-dark(#a8724a,#734a2c);
+--woodD:light-dark(#5e3a20,#3a2414);
+--back:light-dark(#d9c6aa,#2a1b12);
+--brass:#c9a24a;--ok:#4f8a4a;--card:light-dark(#fbf5ea,#2f2017)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Heebo,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(20px,4vw,48px) max(5vw,14px) 40px;max-width:640px;margin:0 auto}
+.top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+h1{font:900 clamp(34px,7vw,48px)/1.05 "Frank Ruhl Libre",serif;margin:0}
+.back{color:var(--mute);font-size:15px;text-decoration:none;border-bottom:1px solid var(--brass);padding:10px 0}
+.back:focus-visible{outline:3px solid var(--brass);outline-offset:3px}
+.sub{color:var(--mute);margin:4px 0 0}
+.cab{margin-top:20px;background:var(--back);border:12px solid var(--wood);border-radius:6px;
+box-shadow:inset 0 0 0 2px var(--woodD),inset 0 18px 30px rgba(0,0,0,.18),0 18px 40px rgba(0,0,0,.25)}
+.panel{background:var(--card);margin:16px;border:1px solid var(--brass);border-radius:8px;padding:16px clamp(12px,4vw,24px) 22px}
+.ledge{height:16px;background:linear-gradient(var(--woodL),var(--wood) 40%,var(--woodD));box-shadow:0 6px 10px rgba(0,0,0,.25)}
+.seg{display:flex;gap:8px}
+.btn{min-height:48px;min-width:48px;border-radius:8px;border:1px solid var(--brass);background:transparent;color:var(--ink);
+font:500 16px Heebo,sans-serif;cursor:pointer;padding:0 14px;touch-action:manipulation}
+.btn:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
+.seg .btn{flex:1 1 0;font-weight:700}
+.btn[aria-pressed=true]{background:var(--brass);color:#2b1a10}
+.main{width:100%;margin-top:16px;background:var(--wood);color:#f6ecdc;border-color:var(--woodD);font-weight:700;font-size:18px;min-height:56px}
+.main[aria-pressed=true]{background:var(--woodD);color:#f6ecdc;border-color:var(--brass);box-shadow:inset 0 0 0 2px var(--brass)}
+.dial{position:relative;max-width:360px;margin:20px auto 0;aspect-ratio:240/132}
+.dial svg{position:absolute;inset:0;width:100%;height:100%}
+.needle{position:absolute;left:calc(50% - 2px);bottom:3.5%;width:4px;height:77%;background:var(--ink);border-radius:2px;
+transform-origin:50% 100%;transition:transform .12s ease-out}
+.needle.idle{opacity:.35}
+.hub{position:absolute;left:calc(50% - 9px);bottom:calc(3.5% - 9px);width:18px;height:18px;border-radius:50%;background:var(--brass)}
+.read{text-align:center;margin-top:10px}
+.note{display:block;font:900 clamp(56px,16vw,76px)/1 "Frank Ruhl Libre",serif;direction:ltr}
+.note.ok{color:var(--ok)}
+.meta{display:flex;justify-content:center;gap:16px;flex-wrap:wrap;margin-top:6px;color:var(--mute);font-variant-numeric:tabular-nums}
+.meta span{white-space:nowrap;direction:ltr}
+.msg{margin:12px 0 0;font-size:15px;color:var(--mute);min-height:1.5em}
+.msg.err{color:light-dark(#9a2f1c,#f0a48f);background:light-dark(#f6e2d8,#3a1e16);border-radius:6px;padding:10px 12px}
+h2{font:700 19px/1.2 "Frank Ruhl Libre",serif;margin:24px 0 10px}
+.strs{display:grid;grid-template-columns:repeat(var(--n,5),minmax(0,1fr));gap:8px}
+.str{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:64px;padding:4px;font-weight:700;font-size:19px}
+.str small{font-size:13px;font-weight:400;color:var(--mute)}
+.str[aria-pressed=true] small{color:#2b1a10}
+.str.near{box-shadow:inset 0 0 0 2px var(--brass)}
+.hint{color:var(--mute);font-size:14px;margin:10px 0 0}
+@media(max-width:420px){.strs{grid-template-columns:repeat(var(--m,3),minmax(0,1fr))}.cab{border-width:8px}.panel{margin:10px}}
+@media(prefers-reduced-motion:reduce){.needle{transition:none}}
+</style>
+</head>
+<body>
+<div class="band">
+  <div class="top">
+    <h1>כוונן</h1>
+    <a class="back" href="https://claude.ai/artifact/LCUxb6U7N27EcnonEEEBk7">חזרה לארון</a>
+  </div>
+  <p class="sub">לבס ולגיטרה. מנגנים מיתר פתוח, והמחוג מראה כמה רחוק אתה מהתו.</p>
+
+  <div class="cab">
+    <div class="panel">
+      <div class="seg" role="group" aria-label="בחירת כלי">
+        <button class="btn inst" type="button" data-inst="bass" aria-pressed="true">בס</button>
+        <button class="btn inst" type="button" data-inst="guitar" aria-pressed="false">גיטרה</button>
+      </div>
+
+      <div class="dial" aria-hidden="true">
+        <svg viewBox="0 0 240 132" style="direction:ltr">
+          <path d="M20 125A100 100 0 0 1 220 125" fill="none" stroke="var(--back)" stroke-width="14"/>
+          <path d="M112.2 25.3A100 100 0 0 1 127.8 25.3" fill="none" stroke="var(--ok)" stroke-width="14"/>
+          <g stroke="var(--mute)" stroke-width="2">
+            <path d="M120 12v10"/><path d="M50.5 54.5l7 7"/><path d="M189.5 54.5l-7 7"/>
+            <path d="M83.7 31.1l3.6 9.3"/><path d="M156.3 31.1l-3.6 9.3"/>
+          </g>
+          <text x="10" y="112" font-size="13" fill="var(--mute)" font-family="Heebo">-50</text>
+          <text x="207" y="112" font-size="13" fill="var(--mute)" font-family="Heebo">+50</text>
+        </svg>
+        <div class="needle idle" id="needle"></div>
+        <div class="hub"></div>
+      </div>
+
+      <div class="read" aria-live="polite">
+        <b class="note" id="note">–</b>
+        <div class="meta"><span id="hz">— Hz</span><span id="cents"></span></div>
+      </div>
+
+      <button class="btn main" id="mic" type="button" aria-pressed="false">הפעל מיקרופון</button>
+      <p class="msg" id="msg" role="status">המיקרופון נפתח רק אחרי לחיצה על הכפתור, ונסגר כשעוצרים או יוצאים מהדף.</p>
+
+      <h2>צליל ייחוס לכיוון לפי האוזן</h2>
+      <div class="strs" id="strs"></div>
+      <p class="hint">לחיצה מנגנת את התו של המיתר, ולחיצה נוספת עוצרת. בצלילים הנמוכים של הבס עדיף להשתמש באוזניות.</p>
+    </div>
+    <div class="ledge"></div>
+  </div>
+</div>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const NOTES=['C','C#','D','D#','E','F','F#','G','G#','A','A#','B'];
+const SETS={
+  bass:[['B','מיתר 5',30.87],['E','41.2',41.20],['A','55',55.00],['D','73.4',73.42],['G','98',98.00]],
+  guitar:[['E','82.4',82.41],['A','110',110.00],['D','146.8',146.83],['G','196',196.00],['B','246.9',246.94],['e','329.6',329.63]]
+};
+const elNote=$('#note'),elHz=$('#hz'),elCents=$('#cents'),needle=$('#needle'),msg=$('#msg'),micBtn=$('#mic'),strsBox=$('#strs');
+let ac=null,stream=null,an=null,buf=null,raf=0,silent=0,skip=false,tone=null,strBtns=[];
+const hist=[];
+
+function getAC(){if(!ac)ac=new (window.AudioContext||window.webkitAudioContext)();if(ac.state==='suspended')ac.resume();return ac;}
+function say(text,isErr){msg.textContent=text;msg.classList.toggle('err',!!isErr);}
+
+/* instrument */
+function setInst(k){
+  stopTone();
+  document.querySelectorAll('.inst').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.inst===k)));
+  strsBox.style.setProperty('--n',SETS[k].length);strsBox.style.setProperty('--m',SETS[k].length===5?5:3);
+  strsBox.innerHTML=SETS[k].map(s=>'<button class="btn str" type="button" data-f="'+s[2]+'" aria-pressed="false" aria-label="'+s[0]+' '+s[2]+' הרץ">'+s[0]+'<small>'+s[1]+'</small></button>').join('');
+  strBtns=[...strsBox.querySelectorAll('.str')];
+  try{localStorage.setItem('tuner:inst',k);}catch(e){}
+}
+document.querySelectorAll('.inst').forEach(b=>b.addEventListener('click',()=>setInst(b.dataset.inst)));
+
+/* microphone */
+function micError(err){
+  const n=err&&err.name||'';
+  if(!window.isSecureContext)return 'הדף חייב להיפתח בכתובת https כדי להשתמש במיקרופון.';
+  if(n==='NotAllowedError'||n==='PermissionDeniedError'||n==='SecurityError')
+    return 'ההרשאה למיקרופון נדחתה. כדי לאפשר: לוחצים על הסמל שליד הכתובת בשורת הכתובת, נכנסים ל"הרשאות" או "הגדרות אתר", מעבירים את המיקרופון ל"אפשר" ומרעננים את הדף. באנדרואיד צריך לוודא גם שלדפדפן Chrome יש הרשאת מיקרופון בהגדרות הטלפון. בינתיים אפשר לכוון לפי צלילי הייחוס.';
+  if(n==='NotFoundError'||n==='DevicesNotFoundError')return 'לא נמצא מיקרופון במכשיר. אפשר לכוון לפי צלילי הייחוס.';
+  if(n==='NotReadableError'||n==='TrackStartError')return 'המיקרופון תפוס כרגע על ידי אפליקציה אחרת. סוגרים אותה ומנסים שוב.';
+  return 'לא הצלחתי לפתוח את המיקרופון. אפשר לנסות שוב, או לכוון לפי צלילי הייחוס.';
+}
+async function startMic(){
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say(micError(null),true);return;}
+  say('מבקש הרשאה למיקרופון…');
+  micBtn.disabled=true;
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:false,noiseSuppression:false,autoGainControl:false}});
+  }catch(err){stream=null;micBtn.disabled=false;say(micError(err),true);return;}
+  micBtn.disabled=false;
+  stopTone();
+  const c=getAC();
+  const src=c.createMediaStreamSource(stream);
+  an=c.createAnalyser();an.fftSize=8192;src.connect(an);buf=new Float32Array(an.fftSize);
+  micBtn.textContent='עצור האזנה';micBtn.setAttribute('aria-pressed','true');
+  say('מאזין. נגן מיתר פתוח אחד ותן לו לצלצל.');
+  loop();
+}
+function stopMic(quiet){
+  cancelAnimationFrame(raf);raf=0;
+  if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;}
+  an=null;hist.length=0;
+  micBtn.textContent='הפעל מיקרופון';micBtn.setAttribute('aria-pressed','false');
+  needle.classList.add('idle');
+  if(!quiet)say('המיקרופון כבוי.');
+}
+micBtn.addEventListener('click',()=>{if(stream)stopMic();else startMic();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&stream)stopMic();});
+
+/* pitch: normalized autocorrelation on a 4x decimated buffer */
+function detect(b,sr){
+  let rms=0;for(let i=0;i<b.length;i++)rms+=b[i]*b[i];rms=Math.sqrt(rms/b.length);
+  if(rms<0.008)return -1;
+  const minLag=Math.floor(sr/1000),maxLag=Math.min(Math.floor(sr/27),b.length>>1),n=b.length-maxLag-1;
+  const c=new Float32Array(maxLag+2);let mx=0;
+  for(let lag=minLag;lag<=maxLag+1;lag++){
+    let s=0,e1=0,e2=0;
+    for(let i=0;i<n;i++){const a=b[i],d=b[i+lag];s+=a*d;e1+=a*a;e2+=d*d;}
+    c[lag]=s/(Math.sqrt(e1*e2)||1);
+    if(lag<=maxLag&&c[lag]>mx)mx=c[lag];
+  }
+  if(mx<0.5)return -1;
+  let best=-1;
+  for(let l=minLag+1;l<=maxLag;l++){if(c[l]>=0.9*mx&&c[l]>=c[l-1]&&c[l]>=c[l+1]){best=l;break;}}
+  if(best<0)return -1;
+  const y1=c[best-1],y2=c[best],y3=c[best+1],den=2*(2*y2-y1-y3);
+  return sr/(best+(den?(y3-y1)/den:0));
+}
+function loop(){
+  raf=requestAnimationFrame(loop);
+  if(!an)return;
+  skip=!skip;if(skip)return;
+  an.getFloatTimeDomainData(buf);
+  const d=new Float32Array(buf.length/4);
+  for(let i=0;i<d.length;i++)d[i]=(buf[4*i]+buf[4*i+1]+buf[4*i+2]+buf[4*i+3])/4;
+  const f=detect(d,ac.sampleRate/4);
+  if(f<0){if(++silent>30){hist.length=0;needle.classList.add('idle');}return;}
+  silent=0;hist.push(f);if(hist.length>5)hist.shift();
+  show([...hist].sort((a,b)=>a-b)[hist.length>>1]);
+}
+function show(f){
+  const n=12*Math.log2(f/440)+69,r=Math.round(n),cents=Math.round((n-r)*100);
+  elNote.textContent=NOTES[((r%12)+12)%12]+(Math.floor(r/12)-1);
+  elHz.textContent=f.toFixed(1)+' Hz';
+  elCents.textContent=(cents>0?'+':'')+cents+' cents';
+  needle.classList.remove('idle');
+  needle.style.transform='rotate('+Math.max(-48,Math.min(48,cents*0.9))+'deg)';
+  elNote.classList.toggle('ok',Math.abs(cents)<=5);
+  let near=null,bd=1e9;
+  strBtns.forEach(b=>{const dd=Math.abs(1200*Math.log2(f/+b.dataset.f));if(dd<bd){bd=dd;near=b;}});
+  strBtns.forEach(b=>b.classList.toggle('near',b===near&&bd<300));
+}
+
+/* reference tones */
+function stopTone(){
+  if(tone&&ac){tone.g.gain.setTargetAtTime(0,ac.currentTime,0.04);tone.o.stop(ac.currentTime+0.3);}
+  tone=null;strBtns.forEach(b=>b.setAttribute('aria-pressed','false'));
+}
+strsBox.addEventListener('click',e=>{
+  const b=e.target.closest('.str');if(!b)return;
+  const was=b.getAttribute('aria-pressed')==='true';
+  stopTone();if(was)return;
+  if(stream)stopMic(true);
+  const c=getAC(),o=c.createOscillator(),g=c.createGain(),lp=c.createBiquadFilter();
+  o.type='sawtooth';o.frequency.value=+b.dataset.f;
+  lp.type='lowpass';lp.frequency.value=1800;
+  g.gain.value=0;g.gain.setTargetAtTime(0.12,c.currentTime,0.03);
+  o.connect(lp);lp.connect(g);g.connect(c.destination);o.start();
+  tone={o,g};b.setAttribute('aria-pressed','true');
+  say('מנגן '+b.firstChild.textContent+' בתדר '+b.dataset.f+' הרץ. כוון את המיתר עד שהצלילים נשמעים אחד.');
+});
+
+let start='bass';try{if(localStorage.getItem('tuner:inst')==='guitar')start='guitar';}catch(e){}
+setInst(start);
+}
+</script>
+</body>
+</html>
